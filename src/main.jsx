@@ -538,7 +538,7 @@ function App() {
     document.title = titles[path] || titles['/']
   }, [path])
   const page = path === '/about' ? <About /> : path === '/team' ? <Team /> : path === '/services' ? <Services /> : path === '/projects' ? <Projects /> : path === '/gallery' ? <Gallery /> : path === '/homes' ? <Homes /> : path === '/contact' ? <Contact /> : <Home />
-  return <><Header /><main>{page}</main><Footer /></>
+  return <><Header /><main key={path + window.location.search}>{page}</main><Footer /></>
 }
 
 createRoot(document.getElementById('root')).render(<App />)
