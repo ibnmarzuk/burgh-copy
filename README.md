@@ -23,4 +23,4 @@ npm run dev
 npm run build
 ```
 
-The enquiry form opens a reviewed email draft addressed to `mustaphakadri@yahoo.co.uk`. Instagram is intentionally presented as an unlinked handle until the official profile is verified.
+The enquiry form opens WhatsApp with the enquiry pre-filled; email, phone and Instagram links are also on the contact page.

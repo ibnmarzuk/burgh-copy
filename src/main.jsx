@@ -1,11 +1,15 @@
 import React, { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import './styles.css'
+import homesImg from '../assets/burgh-homes.jpg'
+import energyImg from '../assets/burgh-energy.jpg'
 
 const EMAIL = 'mustaphakadri@yahoo.co.uk'
 const PHONE = '08038493510'
 const WHATSAPP = 'https://wa.me/2348038493510'
-const ASSET_BASE = import.meta.env.BASE_URL
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, '')
+const stripBase = p => (BASE && p.startsWith(BASE) ? p.slice(BASE.length) : p).replace(/\/+$/, '') || '/'
+const currentPath = () => stripBase(window.location.pathname)
 
 const navItems = [
   { path: '/', label: 'Home' },
@@ -35,7 +39,7 @@ function ContactIcon({ type }) {
 }
 
 function navigate(path) {
-  window.history.pushState({}, '', path)
+  window.history.pushState({}, '', BASE + path)
   window.dispatchEvent(new PopStateEvent('popstate'))
   window.scrollTo({ top: 0, behavior: 'smooth' })
 }
@@ -51,7 +55,7 @@ function Logo() {
 
 function Header() {
   const [open, setOpen] = useState(false)
-  const path = window.location.pathname
+  const path = currentPath()
   return (
     <header className="site-header">
       <div className="container header-inner">
@@ -163,8 +167,8 @@ function Home() {
     </section>
 
     <section className="container division-cards" aria-label="Business divisions">
-      <SplitCard type="homes" index="1" title="A better place to call home." copy="Residential property sales and homeownership opportunities shaped around real needs, preferences and budgets." image={`${ASSET_BASE}assets/burgh-homes.jpg`} path="/homes" />
-      <SplitCard type="energy" index="2" title="Powering today's needs. Enabling tomorrow's energy." copy="Dependable downstream energy and renewable solutions for an evolving world." image={`${ASSET_BASE}assets/burgh-energy.jpg`} path="/energy" />
+      <SplitCard type="homes" index="1" title="A better place to call home." copy="Residential property sales and homeownership opportunities shaped around real needs, preferences and budgets." image={homesImg} path="/homes" />
+      <SplitCard type="energy" index="2" title="Powering today's needs. Enabling tomorrow's energy." copy="Dependable downstream energy and renewable solutions for an evolving world." image={energyImg} path="/energy" />
     </section>
 
     <Values />
@@ -228,11 +232,12 @@ function Contact() {
 }
 
 function App() {
-  const [path, setPath] = useState(window.location.pathname)
-  useEffect(() => { const onPop = () => setPath(window.location.pathname); window.addEventListener('popstate', onPop); return () => window.removeEventListener('popstate', onPop) }, [])
+  const [path, setPath] = useState(currentPath())
+  const [search, setSearch] = useState(window.location.search)
+  useEffect(() => { const onPop = () => { setPath(currentPath()); setSearch(window.location.search) }; window.addEventListener('popstate', onPop); return () => window.removeEventListener('popstate', onPop) }, [])
   useEffect(() => { const titles = { '/': 'BURGH | Real Estate. Energy. Building Value for the Future.', '/about': 'About BURGH | A business built for what comes next.', '/homes': 'BURGH HOMES | A better place to call home.', '/energy': 'BURGH ENERGY | Powering today’s needs.', '/contact': 'Contact BURGH | Let’s start a conversation.' }; document.title = titles[path] || titles['/']; }, [path])
   const page = path === '/about' ? <About /> : path === '/homes' ? <Homes /> : path === '/energy' ? <Energy /> : path === '/contact' ? <Contact /> : <Home />
-  return <><Header /><main>{page}</main><Footer /></>
+  return <><Header /><main key={path + search}>{page}</main><Footer /></>
 }
 
 createRoot(document.getElementById('root')).render(<App />)
