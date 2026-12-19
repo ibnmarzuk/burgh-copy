@@ -438,7 +438,7 @@ function Projects() {
     <PageIntro eyebrow="BURGH HOMES / PROJECTS" title={<>Projects, one by one.<br /><em>See the work.</em></>} description="Browse the BURGH HOMES project portfolio. Each project has its own place for photos and videos, ready to grow as more media is supplied." />
     <section className="section-pad new-content-section">
       <div className="container">
-        <div className="section-heading split-heading"><div><span className="eyebrow">Project portfolio</span><h2>Every project.<br /><em>Its own story.</em></h2></div><p>Projects are numbered 01, 02 and 03. Add each project’s details, photos and videos to its own record without changing the page layout.</p></div>
+        <div className="section-heading split-heading"><div><span className="eyebrow">Project portfolio</span><h2>Every project.<br /><em>Its own story.</em></h2></div></div>
         <div className="project-portfolio-list">
           {projectPortfolio.map(project => <article className={`project-portfolio-item ${project.hasDetails ? '' : 'is-pending'}`} key={project.id}>
             <div className="project-portfolio-heading"><span className="project-portfolio-number">{project.number}</span><div><span className="project-status">{project.hasDetails ? 'FEATURED PROJECT' : 'PROJECT PROGRESS'}</span><h3>{project.title}</h3><p>{project.description}</p></div></div>
